@@ -1,0 +1,49 @@
+name:testing calculator
+
+on:
+   push:
+       branches:
+           -master
+     pull_request:
+        branches:
+            -master
+ jobs:
+     test_cases:
+        runs-on:ubuntu-latest
+        steps:
+            -uses:actions/checkout@v2
+            -name:install dependencies
+             run:
+                  sudo apt-get install -y  python3-pip
+                  pip install -r requiremnts.txt
+           -name: run test cases
+           -run:
+                 python3 -m unittest test_calculator.py
+      deploy:
+             needs:text_cases
+             run-on:ubuntu-latest
+             steps:
+                    uses:actions/checkout@v2
+                    name:deploy application
+                    run:
+                         "deploying Application..."
+      deploy2:
+             needs:text_cases
+             run-on:ubuntu-latest
+             steps:
+                    uses:actions/checkout@v2
+                    name:deploy application
+                    run:
+                         "deploying Application..."
+      deploy3:
+             needs:text_cases
+             run-on:ubuntu-latest
+             steps:
+                    uses:actions/checkout@v2
+                    name:deploy application
+                    run:
+                         "deploying Application..."
+                    uses:actions/checkout@v2
+                    name:deploy application
+                    run:
+                         "deploying Application..."
